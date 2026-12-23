@@ -1,6 +1,3 @@
-# Saeed Discord
-
-Discord-style chat web app by Saeed Karimzai. Login, servers, channels, DMs, friends, Chromebook friendly.
-
-Open the published Muse link, sign up, invite friends.
-Play Store: needs wrapper + Google Play developer account, later step.
+# Saeed Discord Web
+Open index.html, or deploy with GitHub Pages: Settings > Pages > Deploy from branch main / root.
+Live Muse version: https://muse.ai/s/saeed-discord-xcxu6xtxh45xi8xuxa/F7y3hKpoG0SodLhKdC09MvZ0OypXWfx1jguFyaOLZGE

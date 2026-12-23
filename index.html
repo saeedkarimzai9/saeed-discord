@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saeed Discord</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#313338;color:#fff;display:flex;height:100vh}
+#servers{width:72px;background:#1e1f22;padding:12px;text-align:center}.server{width:48px;height:48px;border-radius:50%;background:#5865f2;margin:8px auto;display:grid;place-items:center;font-weight:bold;cursor:pointer}
+#channels{width:240px;background:#2b2d31;padding:16px}.channel{padding:8px;border-radius:6px;cursor:pointer}.channel:hover,.active{background:#404249}
+#main{flex:1;display:flex;flex-direction:column}#chat{flex:1;overflow:auto;padding:20px}.msg{margin:12px 0}.name{color:#00a8fc;font-weight:bold}
+#bar{display:flex;gap:8px;padding:16px}input{flex:1;padding:14px;border-radius:10px;border:0;background:#383a40;color:#fff}button{background:#5865f2;color:#fff;border:0;border-radius:10px;padding:0 20px}
+#members{width:200px;background:#2b2d31;padding:16px}@media(max-width:700px){#members,#channels{display:none}}
+</style></head><body>
+<div id="servers"><div class="server">S</div><div class="server">C</div><div class="server">R</div></div>
+<div id="channels"><h3>Saeed's Server</h3><div id="list"></div><h4>Voice</h4><div class="channel">🔊 Lobby</div></div>
+<div id="main"><h3 id="title" style="padding:0 20px">#general</h3><div id="chat"></div>
+<div id="bar"><input id="q" placeholder="Message #general" onkeydown="if(event.key=='Enter')send()"><button onclick="send()">Send</button></div></div>
+<div id="members"><h4>Members</h4><p>🟢 <span id="me"></span></p></div>
+<script>
+let user=localStorage.getItem('user')||prompt('Username')||'Saeed';localStorage.setItem('user',user);me.textContent=user;
+let channels=['general','roblox','coding','pc-help','announcements'],cur='general';
+let data=JSON.parse(localStorage.getItem('msgs')||'{}');
+function render(){list.innerHTML=channels.map(c=>`<div class="channel ${c==cur?'active':''}" onclick="cur='${c}';render()"># ${c}</div>`).join('');
+title.textContent='#'+cur;chat.innerHTML=(data[cur]||[]).map(m=>`<div class="msg"><span class="name">${m.u}</span> ${m.t}</div>`).join('')||'No messages yet. Say salam!';chat.scrollTop=1e9}
+function send(){if(!q.value.trim())return;(data[cur]=data[cur]||[]).push({u:user,t:q.value});localStorage.setItem('msgs',JSON.stringify(data));q.value='';render()}
+render();
+</script></body></html>
